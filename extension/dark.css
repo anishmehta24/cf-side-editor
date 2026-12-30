@@ -1,0 +1,16 @@
+/* Dark Codeforces: flips lightness and keeps hues, so rank and verdict colours still make sense. */
+html.cfse-dark { background: #191919 !important; scrollbar-color: #555 #222; }
+html.cfse-dark body { background: #191919 !important; }
+html.cfse-dark body > *:not(script, style, #jGrowl, .jGrowl, #cboxOverlay, #facebox_overlay) {
+  filter: invert(.9) hue-rotate(180deg);
+}
+/* photos and diagrams are flipped back; formulas drawn as images stay flipped so they are readable */
+html.cfse-dark body img:not(.tex-formula, #header img[src*="sponsored"], #header img[src*="logo"]),
+html.cfse-dark body video, html.cfse-dark body iframe {
+  filter: invert(1) hue-rotate(180deg);
+}
+html.cfse-dark .problem-statement img:not(.tex-formula) { background: #fff; }
+@media print {
+  html.cfse-dark, html.cfse-dark body { background: #fff !important; }
+  html.cfse-dark body > *, html.cfse-dark body img { filter: none !important; }
+}

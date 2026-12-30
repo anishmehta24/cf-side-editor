@@ -1,0 +1,10 @@
+/* Makes room for the panel. The page sidebar is hidden only while the panel is open. */
+html.cfse-open { margin-right: var(--cfse-width) !important; }
+html.cfse-open body { min-width: 0 !important; }
+html.cfse-open #body { min-width: 0 !important; max-width: none !important; width: auto !important; }
+html.cfse-open #sidebar { display: none !important; }
+html.cfse-open #pageContent { margin-right: 0 !important; }
+html.cfse-open .problem-statement { overflow-wrap: anywhere; }
+html.cfse-open .problem-statement img { max-width: 100%; height: auto; }
+html.cfse-open .menu-list-container { overflow: hidden; }
+@media print { #cfse-host { display: none !important; } html.cfse-open { margin-right: 0 !important; } }

@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Codeforces Side Editor",
+  "version": "1.1.0",
+  "description": "A code editor beside every Codeforces problem: autosave, run samples, one-click submit, dark mode.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArMwR8nYG6pavwzq+3fhLwZePOma+WTmb4HRnPQ4WMmPkZN4xcxFr04TSPN3L453mGC3eiwzhqjRshuHIzYc+Kiv1AOKEMSnjzNxyqoOfSq86RzO2dCFoWT1Oh8Y4/BSt5KFLcn7ZZFC8Ue6odtDtYzD5yd9Unn5Vl87bS8FPJtsdsoH8X316ChZJqk5lXfgyeJmRWNIIi9NIMajhb6E55lXnR2vZ12EXTx+lwSwJjVXuxTbI8HMaI23fXLhV6/uU8f+ozWzFMq0dJqRKmw8LGIAiSxq4ogNSzao6HCbep9LeQQSjTWOsJgVS416TDwqAiuGfh2MHI+5J/N8OKSfyzwIDAQAB",
+  "permissions": [
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.codeforces.com/*"
+      ],
+      "js": [
+        "dark.js"
+      ],
+      "css": [
+        "dark.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.codeforces.com/*problem/*"
+      ],
+      "js": [
+        "vendor/codemirror.js",
+        "vendor/clike.js",
+        "vendor/python.js",
+        "vendor/matchbrackets.js",
+        "vendor/closebrackets.js",
+        "vendor/comment.js",
+        "vendor/active-line.js",
+        "shared.js",
+        "panel.js"
+      ],
+      "css": [
+        "page.css"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://*.codeforces.com/*submit*"
+      ],
+      "js": [
+        "submit-page.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "https://*.codeforces.com/*submit*"
+      ],
+      "js": [
+        "shared.js",
+        "submit.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "vendor/*.css",
+        "panel.css"
+      ],
+      "matches": [
+        "https://*.codeforces.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Switch Codeforces dark mode"
+  }
+}
